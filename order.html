@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order - Sunstream IDs</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+   <header class="navbar">
+    <a href="index.html" class="logo">
+  <img src="images/logo.png" alt="Sunstream Logo" class="logo-img">
+  SUNSTREAM <span>IDs</span>
+</a>
+    <nav>
+      <ul>
+        <li><a href="#">Why Sunstream</a></li>
+        <li><a href="#">Proof of Quality</a></li>
+        <li><a href="#">Affiliate Program</a></li>
+        <li><a href="pricing.html">Prices</a></li>
+        <li><a href="track-order.html">Track My Order</a></li>
+      </ul>
+    </nav>
+    <a href="order-details.html" class="order-btn">Order My ID</a>
+  </header>
+
+  
+<div class="ord3-top-bg"></div>
+
+  <section class="ord3-section">
+    <h2 class="ord3-title">How many fake UK Driving licenses are you looking to order?</h2>
+
+    <a href="pricing.html" class="ord3-see-pricing-btn">SEE PRICING HERE</a>
+
+    <div class="ord3-box">
+      <input type="number" id="ord3-licenseInput" min="1" max="10" placeholder="Enter a number (1–10)" />
+      <p class="ord3-note">
+        If you are looking to order more than 10 cards, please reach out to us on 
+        <a href="#" class="ord3-whatsapp-link">WhatsApp</a>, as this will <br />
+        be settled as a wholesale order.
+      </p>
+      <button class="ord3-continue-btn" onclick="ord3ContinueOrder()">Continue</button>
+    </div>
+  </section>
+
+
+  <footer class="footer">
+    <div class="footer-left">
+      <a href="#">Terms of Use</a> | <a href="#">Privacy Policy</a>
+    </div>
+    <div class="footer-right">
+      Copyright © 2025 All rights reserved
+    </div>
+  </footer>
+
+  <script>
+    function ord3ContinueOrder() {
+      const input = document.getElementById('ord3-licenseInput').value;
+      if (!input) {
+        alert('Please enter a number between 1 and 10.');
+      } else if (input > 10) {
+        alert('For more than 10 cards, please contact us via WhatsApp.');
+      } else {
+        alert('Proceeding with your order of ' + input + ' ID(s).');
+      }
+    }
+  </script>
+</body>
+</html>

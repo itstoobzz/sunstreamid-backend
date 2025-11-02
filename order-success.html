@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Order Success — Sunstream IDs</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+</head>
+<body>
+<header class="navbar">
+  <a href="index.html" class="logo">
+    <img src="images/logo.png" alt="Sunstream Logo" class="logo-img">
+    SUNSTREAM <span>IDs</span>
+  </a>
+  <nav>
+    <ul>
+      <li><a href="#">Why Sunstream</a></li>
+      <li><a href="#">Proof of Quality</a></li>
+      <li><a href="#">Affiliate Program</a></li>
+      <li><a href="pricing.html">Prices</a></li>
+      <li><a href="track-order.html">Track My Order</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="confirm-wrap">
+  <h1 class="page-title">Your Order is Successfully Submitted!</h1>
+
+  <p class="success-line">
+    Thank you! Your order has been received and is being processed. <br>
+    A confirmation email has been sent to your email address.
+  </p>
+
+  <h3 class="mini-head">Your Ordered IDs:</h3>
+  <ul id="orderList" class="order-list"></ul>
+
+  <h3 class="mini-head">Share via WhatsApp:</h3>
+  <div id="whatsappButtons" class="wa-buttons"></div>
+
+  <div class="home-cta">
+    <a href="index.html" class="btn btn-black">Back to Home</a>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-left">
+    <a href="#">Terms of Use</a> | <a href="#">Privacy Policy</a>
+  </div>
+  <div class="footer-right">Copyright © 2025 All rights reserved</div>
+</footer>
+
+<script>
+// Get order data from localStorage (set after submit)
+const submittedOrders = JSON.parse(localStorage.getItem('submittedOrders') || '[]');
+const customerEmail = localStorage.getItem('customerEmail');
+
+const orderListEl = document.getElementById('orderList');
+const waButtonsEl = document.getElementById('whatsappButtons');
+
+if(submittedOrders.length === 0){
+  orderListEl.innerHTML = '<li>No order data found!</li>';
+} else {
+  submittedOrders.forEach(order=>{
+    const li = document.createElement('li');
+    li.textContent = `Order Code: ${order.orderCode}`;
+    orderListEl.appendChild(li);
+
+    const waBtn = document.createElement('a');
+    waBtn.href = `https://wa.me/${order.whatsappNumber}?text=${encodeURIComponent('Hello, I placed order ' + order.orderCode)}`;
+    waBtn.target = '_blank';
+    waBtn.className = 'btn btn-white';
+    waBtn.innerHTML = `<i class="fa-brands fa-whatsapp"></i> WhatsApp Order ${order.orderCode}`;
+    waButtonsEl.appendChild(waBtn);
+  });
+}
+
+// Optional: clear orders after showing
+// localStorage.removeItem('submittedOrders');
+</script>
+</body>
+</html>

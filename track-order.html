@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Your Order - Sunstream IDs</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- Navbar -->
+ <header class="navbar">
+   <a href="index.html" class="logo">
+  <img src="images/logo.png" alt="Sunstream Logo" class="logo-img">
+  SUNSTREAM <span>IDs</span>
+</a>
+    <nav>
+      <ul>
+        <li><a href="#">Why Sunstream</a></li>
+        <li><a href="#">Proof of Quality</a></li>
+        <li><a href="#">Affiliate Program</a></li>
+        <li><a href="pricing.html">Prices</a></li>
+        <li><a href="track-order.html">Track My Order</a></li>
+      </ul>
+    </nav>
+    <a href="order-details.html" class="order-btn">Order My ID</a>
+  </header>
+
+  <!-- Main Track Section -->
+  <section class="track-section">
+    <div class="track-bg"></div>
+    <h1>Track Your Order</h1>
+    <p>Enter your Sunstream order confirmation number below to track your order.</p>
+
+    <div class="track-box">
+      <input type="text" id="trackingId" placeholder="Enter Your Tracking ID">
+      <button class="track-btn" id="trackBtn">Track Order</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-left">
+      <a href="#">Terms of Use</a> | <a href="#">Privacy Policy</a>
+    </div>
+    <div class="footer-right">
+      Copyright © 2025 All rights reserved
+    </div>
+  </footer>
+
+<div id="trackResult" class="track-result"></div>
+
+<script src="track.js"></script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Details - Sunstream IDs</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+
+</head>
+<body>
+  <!-- Header -->
+   <header class="navbar">
+   <a href="index.html" class="logo">
+  <img src="images/logo.png" alt="Sunstream Logo" class="logo-img">
+  SUNSTREAM <span>IDs</span>
+</a>
+    <nav>
+      <ul>
+        <li><a href="#">Why Sunstream</a></li>
+        <li><a href="#">Proof of Quality</a></li>
+        <li><a href="#">Affiliate Program</a></li>
+        <li><a href="pricing.html">Prices</a></li>
+        <li><a href="track-order.html">Track My Order</a></li>
+      </ul>
+    </nav>
+    <a href="order-details.html" class="order-btn">Order My ID</a>
+  </header>
+
+<!-- Top Background Section -->
+  <div class="bg-section bg-top"></div>
+
+  <!-- Main Section -->
+  <section class="order-details">
+   
+    <h1>Order Your Fake UK Driving License</h1>
+    <p class="subtext">Please ensure all details are accurate. All fields are required.</p>
+    
+    <p class="id-status" id="idStatus">ID 1 of 4</p>
+
+    <div class="progress-lines" id="progressLines">
+      <span class="active"></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <h2 id="idTitle">Enter Details for ID 1</h2>
+    <div class="underline"></div>
+
+    <!-- FORM CONTENT -->
+    <div id="formContent">
+      <div class="input-row">
+        <div class="input-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Enter Your Full Name" />
+        </div>
+        <div class="input-group">
+          <label>Desired Date of Birth</label>
+          <input type="date" />
+        </div>
+      </div>
+
+      <!-- Upload (generic) -->
+<div class="upload-section">
+  <label for="profilePhotoInput">Upload Profile Photo</label>
+  <!-- hidden file input -->
+  <input id="profilePhotoInput" type="file" accept="image/*" style="display:none" />
+        <div id="profileDropzone" class="upload-box">
+            <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+    <p>
+      Drag & drop image here, or
+      <a href="#" id="profileBrowse" class="browse-link">browse</a>
+    </p>
+          <!-- <div class="white-line"></div> -->
+
+          <!-- preview (hidden until a file is chosen) -->
+    <div id="profilePreviewWrap" class="preview-wrap" style="display:none;">
+      <img id="profilePreviewImg" alt="Preview" />
+      <span id="profileFileName" class="file-name"></span>
+    </div>
+    <div id="profileError" class="upload-error" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="photo-regulations">
+        <p>
+          View UK Driving License photo regulations here. 
+          <a href="#" class="view-now">View Now</a>
+        </p>
+        <!-- <div class="white-line small"></div> -->
+      </div>
+
+      <div class="input-row">
+        <div class="input-group">
+          <label>Address on ID (first line)</label>
+          <input type="text" placeholder="e.g. 123 Abbey Road" />
+        </div>
+        <div class="input-group">
+          <label>Postcode</label>
+          <input type="text" placeholder="e.g. NW8-9AY" />
+        </div>
+      </div>
+
+      <div class="input-row">
+        <div class="input-group">
+          <label>Select Country</label>
+          <select>
+            <option>United Kingdom</option>
+            <option>United States</option>
+            <option>Canada</option>
+            <option>Australia</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Shipment Address</label>
+          <input type="text" placeholder="Enter your shipment address" />
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+<div class="bg-section bg-bottom"></div>
+
+      <div class="shipping-section">
+        <h3>Shipping Address</h3>
+        <div class="underline small"></div>
+
+        <label class="checkbox-label">
+          <input type="checkbox" /> Shipping address is the same as the address on the ID
+        </label>
+        <p class="delivery-info">Standard delivery: 5–7 business days.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="od-half-circle-glow"></div>
+
+    <div class="button-row">
+      <button id="backBtn" class="next-id-btn" style="display:none;">Back</button>
+      <button id="nextBtn" class="next-id-btn">Next ID</button>
+      <button id="submitBtn" class="submit-order-btn" style="display:none;">Submit Order</button>
+    </div>
+ 
+    <p class="privacy-note">
+      We take your privacy seriously. All data is encrypted and will be permanently deleted after your order is processed.
+    </p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-left">
+      <a href="#">Terms of Use</a> | <a href="#">Privacy Policy</a>
+    </div>
+    <div class="footer-right">
+      Copyright © 2025 All rights reserved
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+    <script>
+const idStatus = document.getElementById('idStatus');
+const idTitle = document.getElementById('idTitle');
+const progressLines = document.querySelectorAll('#progressLines span');
+const backBtn = document.getElementById('backBtn');
+const nextBtn = document.getElementById('nextBtn');
+const submitBtn = document.getElementById('submitBtn');
+const profileFile = document.getElementById('profilePhotoInput');
+const profilePreviewWrap = document.getElementById('profilePreviewWrap');
+const profilePreviewImg = document.getElementById('profilePreviewImg');
+const fileNameEl = document.getElementById('profileFileName');
+const errorEl = document.getElementById('profileError');
+
+let currentID = 1;
+const maxIDs = 4;
+let idsData = [];
+
+// Update UI & restore previous data
+function updatePage() {
+  idStatus.textContent = `ID ${currentID} of ${maxIDs}`;
+  idTitle.textContent = `Enter Details for ID ${currentID}`;
+  progressLines.forEach((line, index) => line.classList.toggle('active', index < currentID));
+
+  backBtn.style.display = currentID > 1 ? 'inline-block' : 'none';
+  nextBtn.style.display = currentID < maxIDs ? 'inline-block' : 'none';
+
+  // show submit if any ID filled
+  submitBtn.style.display = idsData.some(d=>d && d.fullName) ? 'inline-block' : 'none';
+
+  const data = idsData[currentID - 1];
+  if(data){
+    document.querySelector('input[placeholder="Enter Your Full Name"]').value = data.fullName || '';
+    document.querySelector('input[type="date"]').value = data.dob || '';
+    document.querySelector('input[placeholder^="e.g. 123"]').value = data.address || '';
+    document.querySelector('input[placeholder^="e.g. NW"]').value = data.postcode || '';
+    document.querySelector('select').value = data.country || 'United Kingdom';
+    document.querySelector('input[placeholder^="Enter your shipment"]').value = data.shipmentAddress || '';
+
+    if(data.image){
+      profilePreviewWrap.style.display = 'flex';
+      profilePreviewImg.src = URL.createObjectURL(data.image);
+      fileNameEl.textContent = data.image.name;
+      profileFile.files = createFileList(data.image);
+    } else {
+      profilePreviewWrap.style.display = 'none';
+      profileFile.value = '';
+    }
+  } else {
+    document.querySelector('input[placeholder="Enter Your Full Name"]').value = '';
+    document.querySelector('input[type="date"]').value = '';
+    document.querySelector('input[placeholder^="e.g. 123"]').value = '';
+    document.querySelector('input[placeholder^="e.g. NW"]').value = '';
+    document.querySelector('select').value = 'United Kingdom';
+    document.querySelector('input[placeholder^="Enter your shipment"]').value = '';
+    profilePreviewWrap.style.display = 'none';
+    profileFile.value = '';
+  }
+}
+
+// convert File to FileList
+function createFileList(file){
+  const dt = new DataTransfer();
+  dt.items.add(file);
+  return dt.files;
+}
+
+// save current ID data
+function saveCurrentData() {
+  idsData[currentID - 1] = {
+    fullName: document.querySelector('input[placeholder="Enter Your Full Name"]').value.trim(),
+    dob: document.querySelector('input[type="date"]').value.trim(),
+    address: document.querySelector('input[placeholder^="e.g. 123"]').value.trim(),
+    postcode: document.querySelector('input[placeholder^="e.g. NW"]').value.trim(),
+    country: document.querySelector('select').value.trim(),
+    shipmentAddress: document.querySelector('input[placeholder^="Enter your shipment"]').value.trim(),
+    image: profileFile.files[0] || null
+  };
+}
+
+// Next / Back
+nextBtn.addEventListener('click', ()=>{ saveCurrentData(); if(currentID<maxIDs){ currentID++; updatePage(); }});
+backBtn.addEventListener('click', ()=>{ saveCurrentData(); if(currentID>1){ currentID--; updatePage(); }});
+
+// Photo upload
+const dropzone = document.getElementById('profileDropzone');
+const browseLink = document.getElementById('profileBrowse');
+browseLink.addEventListener('click',(e)=>{ e.preventDefault(); profileFile.click(); });
+profileFile.addEventListener('change',()=>{ if(profileFile.files[0]) handleFile(profileFile.files[0]); });
+['dragenter','dragover'].forEach(evt=>dropzone.addEventListener(evt,(e)=>{ e.preventDefault(); e.stopPropagation(); dropzone.classList.add('dragover'); }));
+['dragleave','drop'].forEach(evt=>dropzone.addEventListener(evt,(e)=>{ e.preventDefault(); e.stopPropagation(); dropzone.classList.remove('dragover'); }));
+dropzone.addEventListener('drop',(e)=>{ const files=e.dataTransfer.files; if(files && files[0]) handleFile(files[0]); });
+
+function handleFile(file){
+  errorEl.textContent='';
+  if(!file.type.startsWith('image/')){ errorEl.textContent='Please upload an image file (JPG, PNG, etc).'; return; }
+  const sizeMB = file.size/(1024*1024);
+  if(sizeMB>5){ errorEl.textContent=`File too large. Max 5 MB.`; return; }
+  const reader = new FileReader();
+  reader.onload=(ev)=>{ profilePreviewImg.src=ev.target.result; profilePreviewWrap.style.display='flex'; fileNameEl.textContent=file.name; };
+  reader.readAsDataURL(file);
+}
+
+// Submit button (all filled IDs)
+submitBtn.addEventListener('click', async () => {
+  saveCurrentData();
+  const customerEmail = localStorage.getItem('customerEmail');
+  if(!customerEmail){ alert('Please create an account first!'); return; }
+
+  try{
+    let submittedOrders = [];
+    for(let i=0;i<idsData.length;i++){
+      const data = idsData[i];
+      if(!data || !data.fullName) continue;
+
+      const formData = new FormData();
+      formData.append('email', customerEmail);
+      formData.append('fullName', data.fullName);
+      formData.append('dob', data.dob);
+      formData.append('address', data.address);
+      formData.append('postcode', data.postcode);
+      formData.append('country', data.country);
+      formData.append('shipmentAddress', data.shipmentAddress);
+      if(data.image) formData.append('image', data.image);
+
+      const res = await fetch('http://localhost:3000/api/orders', { method:'POST', body:formData });
+      const result = await res.json();
+      if(result.ok){
+        submittedOrders.push({
+          orderCode: result.orderCode,
+          whatsappNumber: '447747619962' // ya backend number
+        });
+      } else {
+        alert(`Error submitting ID ${i+1}: ${result.message}`);
+        return;
+      }
+    }
+
+    // save order data to localStorage for success page
+    localStorage.setItem('submittedOrders', JSON.stringify(submittedOrders));
+
+    // redirect to success page
+    window.location.href = 'order-success.html';
+
+  }catch(err){
+    console.error(err);
+    alert('Network error.');
+  }
+});
+
+updatePage();
+  </script>
+</body>
+</html>
